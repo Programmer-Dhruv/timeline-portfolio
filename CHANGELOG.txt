@@ -1,0 +1,375 @@
+===============================================================================
+ TIMELINE PORTFOLIO — COMPLETE CHANGELOG
+ All Changes & Enhancements Made
+ Date: May 3, 2026
+===============================================================================
+
+
+=====================================
+ 1. LANDING PAGE (LandingPage.jsx)
+=====================================
+
+1.1  FLOATING PARTICLES
+     - Increased particle count from 120 → 150
+     - Increased velocity from ±0.0004 → ±0.0005 for more visible movement
+     - Stronger mouse reactivity: 0.00008 → 0.0001 influence factor
+     - Each particle has randomized hue (cyan/magenta/gold), pulsing alpha,
+       and size oscillation for a living, breathing background
+
+1.2  PARTICLE CONNECTIONS
+     - NEW: Nearby particles (within 8% of screen width) draw faint cyan
+       connection lines between them
+     - Creates an organic neural-network effect across the background
+     - Alpha fades based on distance (closer = more visible)
+     - Only active outside of "storm" phase
+
+1.3  ENERGY PULSE RINGS
+     - NEW: Concentric rings expand outward from screen center every ~1.5 sec
+     - Dual-layer: outer cyan ring + inner purple ring at 85% radius
+     - Alpha decays at 0.985x per frame for smooth fadeout
+     - Only spawns during "ready" phase
+
+1.4  ORBITING SHAPES
+     - NEW: 8 geometric shapes (hexagons and triangles alternating) orbit
+       the name text in an elliptical path
+     - Each has independent rotation speed, orbit speed, and size
+     - Color-coded: cyan (195°), purple (280°), pink (340°), gold (45°)
+     - Self-rotating with individual rotSpeed values
+     - Hidden during "storm" phase
+
+1.5  ENERGY TENDRILS
+     - NEW: 6 wavy energy lines extend from screen center outward
+     - Mouse-reactive: tendril endpoints shift with cursor position
+     - Procedural wobble using sine waves (8 frequency, 0.05 speed)
+     - Length pulses sinusoidally for breathing effect
+     - Alternating cyan/purple hues
+     - Only visible during "ready" and "clear" phases
+
+1.6  CHARACTER-BY-CHARACTER WAVE SUBTITLE
+     - CHANGED: Subtitle "DEVELOPER · CREATOR · DREAMER" no longer rendered
+       as a single static fillText call
+     - Each character is now drawn individually with:
+       * Independent vertical wave offset: sin(frame*0.04 + charIndex*0.3) * 3px
+       * Per-character alpha cycling: 0.35 ± 0.15
+       * Alternating color tints: cyan / lavender / white per character
+     - Creates a living, undulating text effect
+
+1.7  RADIAL PULSE GLOW
+     - Multi-layer radial gradient behind the name: cyan → purple → pink
+     - Radius breathes: fs*1.8 + sin(frame*0.03)*fs*0.3
+     - Alpha increases during "ready" phase (0.12 vs 0.05 in storm)
+
+1.8  MULTI-GLOW TEXT ("DHRUV")
+     - Rendered in two passes: cyan glow underlay (40px blur) + white overlay
+       (20px blur)
+     - Subtle cyan stroke outline at 0.2 alpha
+     - Font weight 900 for maximum impact
+
+1.9  BUTTON ENHANCEMENTS
+     - Animated gradient border: cyan → purple → cyan with pulsing alpha
+     - Inner glow fill with matching gradient
+     - Corner accent marks (8px L-shaped brackets at each corner)
+     - Corner accent alpha pulses independently
+     - Cyan text with 20px shadow blur
+
+1.10 RESPONSIVE SIZING (NEW)
+     - Mobile detection: isMobile = W < 768
+     - Name font: mobile caps at min(W*0.22, H*0.18, 80px) vs desktop 155px
+     - Subtitle font: mobile max 12px, desktop max 15px
+     - Button: mobile width 55% vs desktop 24%, taller on mobile (sf*3.5)
+     - Button text: mobile max 11px vs desktop 13px
+     - HUD text: mobile min 8px with 2.2vw scaling
+
+1.11 DEEP SPACE BACKGROUND
+     - Radial gradient: dark purple center → near-black edges
+     - 3-stop gradient: rgba(8,4,20) → rgba(4,2,12) → rgba(0,0,2)
+
+1.12 CRT EFFECTS
+     - Scanlines: 1px black bars every 4px at 8% opacity
+     - Cyan scan line sweeps downward continuously
+     - Noise overlay during storm phase with colored pixels
+     - Horizontal color bars (red/blue) during high glitch
+
+1.13 CORNER BRACKETS
+     - L-shaped brackets at all 4 corners
+     - Color-coded: red during storm, cyan when stable
+     - 8px glow shadow behind each bracket
+
+1.14 HUD ELEMENTS
+     - Top-left: "TIMELINE_OS v1.0.0" + session status
+     - Top-right: "SYSTEM ONLINE/UNSTABLE" + portal status
+     - Bottom-left: Lat/Long coordinates
+     - Bottom-center: "VOID ANOMALY ACTIVE"
+     - Bottom-right: Void status (ACTIVE/CONTAINED)
+     - All with appropriate color-coding per phase
+
+
+=====================================
+ 2. WARP TRANSITION (WarpTransition.jsx)
+=====================================
+
+2.1  STAR STREAKS
+     - 400 stars (increased from original) with 4 color families:
+       * Cyan: hsl(190-220, 100%, 70-100%)
+       * Purple/Magenta: hsl(270-310, 90%, 65-90%)
+       * Hot pink: hsl(330-360, 100%, 70-95%)
+       * Gold: hsl(40-60, 100%, 75-100%)
+     - Each star has unique angle, speed, width, trail length
+     - Trail length increases with easing progress
+
+2.2  TUNNEL RINGS
+     - 24 rings with perspective-based scaling
+     - 4-hue cycle: cyan (195), purple (280), pink (340), gold (45)
+     - Speed increases with easing progress
+     - Alpha capped at 0.4, fades toward end
+
+2.3  ENERGY PARTICLES
+     - 60 spiraling particles that orbit inward toward center
+     - Reset to outer radius when they reach center
+     - Alternating cyan/purple hues
+     - Size grows with easing progress
+
+2.4  CENTER GLOW
+     - 3 layered radial gradients:
+       * Inner cyan core (40% of glow radius)
+       * Purple mid-layer (70%)
+       * Outer warm red/pink (100%)
+     - Glow radius: 80 + ease*220 pixels
+
+2.5  CHROMATIC VIGNETTE
+     - Radial darkening from 15% to 80% of viewport width
+     - Intensifies with progress (0.45 → 0.9 alpha)
+
+2.6  RGB SPLIT
+     - Activates at ease > 0.35
+     - Screen-mode duplicates offset ±16px horizontally
+
+2.7  FINAL FLASH
+     - Cyan tint flash at 30% followed by white flash
+     - Both use cubic easing for dramatic ramp
+     - Triggers in final 20% of duration (3200ms total)
+
+
+=====================================
+ 3. PORTAL SCENE (PortalScene.jsx)
+=====================================
+
+3.1  VOID SPHERE SHADER (voidFrag)
+     - Base color: deep blue/purple mix — mix(vec3(0,0.15,0.5), vec3(0.6,0,0.8), n)
+     - Rim glow: cyan vec3(0,0.85,1.0) * rim * 1.8
+     - Hot pink accent: vec3(1,0,0.4) * n2 * 0.4
+     - Star points: white dots at hash > 0.96, twinkle with sin(time)
+     - Breathing opacity: 0.9 + 0.1*sin(time*1.5)
+     - Rim falloff: pow(1-abs(dot(normal,eye)), 2.5)
+
+3.2  CORE SHADER (coreFrag)
+     - Dual swirl layers: 8-arm and 4-arm spirals
+     - Color: cyan-to-purple primary swirl + hot pink secondary
+     - Hot center: pow(1-dist*2, 5) cyan + pow(1-dist*2, 8) gold
+     - Donut mask: smoothstep(0,0.16,dist) * smoothstep(0.5,0.26,dist)
+
+3.3  NEBULA BACKGROUND
+     - FIXED: Plane enlarged from 40×24 → 80×50 to eliminate edge lines
+     - FIXED: Vignette softened from smoothstep(0.75,...) → smoothstep(0.5,...)
+     - 4-layer FBM noise:
+       * Purple: vec3(0.5,0,0.8) at 70%
+       * Blue: vec3(0,0.5,1.0) at 60%
+       * Teal: vec3(0,0.8,0.6) at 35%
+       * Pink: vec3(1,0,0.4) at 25%
+     - All layers scroll at different speeds for parallax feel
+
+3.4  STAR DUST
+     - 600 point particles in 30-unit radius sphere
+     - Custom vertex shader with twinkle (sin-based size modulation)
+     - Color shifts from blue-white to purple based on brightness
+     - Teal accent on bright stars (brightness > 0.8)
+
+3.5  SHOOTING STARS
+     - Line-segment trails that streak across the scene
+     - Random reset on lifetime expiry
+     - Alpha-based line rendering
+
+3.6  ENERGY RINGS
+     - 5 torus rings around the void sphere at radius 2.65
+     - Colors: #00ddff, #a000ff, #ff0066, #00ffaa, #ffaa00
+     - Each has unique tilt angles and rotation speeds
+     - Custom shader with flowing glow pattern (sin-based)
+
+3.7  ORBIT DOTS
+     - Colored dots orbiting the sphere in multiple ring planes
+     - 4 color families: cyan, purple, pink, gold
+
+3.8  HOLLOW PURPLE MERGE ANIMATION (NEW)
+     - Gojo-style red/blue sphere merge triggered on scene entry
+     - 4-phase state machine:
+       Phase 1 — CONVERGE (1.2s):
+         * Red sphere enters from x=-8, blue from x=+8
+         * EaseOutCubic movement
+         * Intensity ramps from 0.5 to 1.0
+         * Scale shrinks from 1.0 to 0.6 as they approach
+       Phase 2 — MERGE (0.6s):
+         * Both spheres collapse to center (x=0)
+         * Scale shrinks to 0 (easeInQuad)
+         * Purple sphere fades in with scale 0→1.2
+         * Purple intensity ramps to 1.5
+       Phase 3 — EXPLODE (1.8s):
+         * Purple sphere pulses: 1.2 + sin(t*12)*0.15
+         * Shockwave ring plane expands with scale 1→7
+         * 80 burst particles scatter from center
+         * Particle velocities: ±0.15 in X/Y, ±0.08 in Z
+       Phase 4 — FADE (0.8s):
+         * Purple sphere shrinks to 0
+         * Shockwave disappears at 50% progress
+         * onComplete callback fires
+     - Custom merge shader with:
+       * Rim-based energy glow
+       * Procedural noise texture (2 octaves)
+       * Additive blending, double-sided
+     - Custom shockwave shader with expanding ring
+     - Burst particle system with alpha decay
+
+3.9  ENTRY FLOW (CHANGED)
+     - Portal group starts at scale(0,0,0) — completely invisible
+     - Merge animation auto-triggers 400ms after mount
+     - On merge complete:
+       * Portal group scales to 1 with elastic ease (1.8s)
+       * HUD appears after 1.2s
+       * Text typing begins at 600ms
+       * Voice intro speaks at 1500ms
+     - Click handler: simple chroma flash + camera zoom (no duplicate merge)
+
+3.10 CHROMATIC ABERRATION FLASH
+     - Red/blue channel split with screen blend mode
+     - Green channel vertical offset
+     - White radial flash center
+     - CRT scanline overlay
+     - Radial vignette darken
+     - All properties eased with pow(progress, 2.5)
+
+3.11 HUD OVERLAY
+     - 4-corner info panels with Space Grotesk font
+     - RESPONSIVE (NEW): Mobile gets smaller fonts (7-10px vs 9-11px)
+     - RESPONSIVE (NEW): Secondary info hidden on mobile (coords, TIMELINE v1.0,
+       ERA: PRESENT, SCROLL TO TRAVEL) to reduce clutter
+     - Animated scan line sweeping vertically
+     - All text has colored glow shadows
+
+3.12 3D TEXT
+     - RESPONSIVE (NEW): fontSize adapts — 0.22 on mobile vs 0.28 desktop
+     - RESPONSIVE (NEW): Position shifts down in portrait mode (-3.8 vs -3.3)
+     - Sub-text similarly adapts (0.1 vs 0.13, -4.15 vs -3.75)
+     - Hover state: color changes to cyan, outline opacity increases
+
+3.13 CAMERA FOV ADAPTATION (NEW)
+     - Portrait mode: FOV increased to 90° (ensures sphere fits)
+     - Mobile landscape: FOV 85°
+     - Desktop: FOV 75° (default)
+     - Updates projection matrix on resize
+
+3.14 VOICE INTRO (NEW)
+     - Uses browser SpeechSynthesis API
+     - Voice selection priority: Google UK English Male > Daniel > Microsoft Mark
+     - Falls back to any en-GB or en-US male voice
+     - Settings: rate 0.88, pitch 0.9, volume 0.8
+     - Script: "Welcome to the Timeline. You have entered Dhruv's dimension.
+       A space where code, creativity, and vision converge. Explore the void.
+       Discover what lies within."
+     - Plays once per session (spoken ref prevents repeats)
+     - Triggers 1.5s after merge completes
+
+
+=====================================
+ 4. GLOBAL CSS (index.css)
+=====================================
+
+4.1  RESET
+     - * { margin:0; padding:0; box-sizing:border-box }
+
+4.2  HTML/BODY FIXED (NEW)
+     - html, body: position:fixed, width/height 100%, overflow:hidden
+     - Prevents any scroll on mobile browsers
+
+4.3  TOUCH HANDLING (NEW)
+     - body: touch-action:none — prevents pinch zoom
+     - -webkit-tap-highlight-color: transparent — no blue tap flashes
+     - -webkit-touch-callout: none — no long-press menus
+     - user-select: none — no text selection
+
+4.4  ROOT ELEMENT (NEW)
+     - #root: position:fixed, 100% width/height, overflow:hidden
+     - Ensures React root fills viewport exactly
+
+4.5  CANVAS
+     - image-rendering: auto
+     - touch-action: none (NEW)
+
+4.6  FONT SMOOTHING
+     - -webkit-font-smoothing: antialiased
+     - -moz-osx-font-smoothing: grayscale
+
+4.7  SELECTION
+     - ::selection: cyan background, white text
+
+
+=====================================
+ 5. APP COMPONENT (App.jsx)
+=====================================
+
+5.1  CANVAS STYLING (CHANGED)
+     - Changed from width:'100vw'/height:'100vh' → position:'fixed',
+       top:0, left:0, width:'100%', height:'100%'
+     - Prevents 100vw scrollbar width issue on some browsers
+     - Added touchAction:'none' inline style
+
+5.2  DPR SCALING (NEW)
+     - Added dpr={[1, 2]} — caps device pixel ratio at 2x
+     - Prevents performance issues on 3x mobile devices
+     - Still renders at 2x for crisp visuals on retina
+
+
+=====================================
+ 6. INDEX.HTML
+=====================================
+
+6.1  VIEWPORT META (CHANGED)
+     - Added: maximum-scale=1.0
+     - Added: user-scalable=no
+     - Added: viewport-fit=cover
+     - Prevents pinch-zoom breaking the WebGL experience
+     - viewport-fit=cover ensures full screen on notched devices (iPhone)
+
+
+=====================================
+ 7. BUG FIXES
+=====================================
+
+7.1  NEBULA EDGE LINES (FIXED)
+     - Root cause: Nebula plane (40×24 units) was smaller than camera viewport
+       at z=-8 with fov=75 (~46 units wide visible area)
+     - Fix: Enlarged plane to 80×50 units — well beyond any viewport
+     - Also softened vignette shader from smoothstep(0.75,...) to
+       smoothstep(0.5,...) for gentler edge falloff
+     - Result: Seamless, borderless background with no visible divisions
+
+7.2  CLICK HANDLER DUPLICATION (FIXED)
+     - Previously: clicking globe triggered both merge animation AND zoom
+     - Now: entry merge auto-plays on scene load; click only does zoom+flash
+
+7.3  MOBILE OVERFLOW SCROLL (FIXED)
+     - Multiple layers of scroll prevention: html/body fixed position,
+       overflow:hidden, touch-action:none, user-scalable=no
+
+
+===============================================================================
+ FILES MODIFIED
+===============================================================================
+
+  src/components/LandingPage.jsx        — Dynamic elements, responsive sizing
+  src/components/WarpTransition.jsx     — Enhanced colors/particles (earlier)
+  src/components/scenes/PortalScene.jsx — Merge animation, responsive, voice,
+                                          nebula fix, HUD responsive
+  src/index.css                         — Mobile CSS resets
+  src/App.jsx                           — Canvas positioning, DPR
+  index.html                            — Viewport meta tag
+
+===============================================================================
